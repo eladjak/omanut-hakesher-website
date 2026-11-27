@@ -6,7 +6,8 @@
     "dev": "next dev -p 3333",
     "build": "next build",
     "start": "next start -p 3333",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:commerce:offline": "node scripts/test-payment-containment.mjs --offline && node scripts/test-purchase-truth.mjs --offline && node scripts/test-book-access-containment.mjs --offline"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

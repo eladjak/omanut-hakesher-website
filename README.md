@@ -26,10 +26,10 @@ The local source contains routes and contracts that are intentionally unavailabl
 
 ## Local development
 
-Prerequisites: a supported Node.js release and npm.
+Use Node.js 22 and npm. The contract scripts import TypeScript directly.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -38,10 +38,15 @@ The development server listens on [http://localhost:3333](http://localhost:3333)
 ## Local quality gates
 
 ```bash
+npm run check:commerce:offline
 npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+The commerce check runs the checkout, purchase copy, and protected book route
+contracts offline, including when HTTP test URLs are set in the environment.
+Run it after the build to also scan the generated book artifacts.
 
 Provider, payment, DNS, email, authentication, and production-data checks require isolated staging or sandbox credentials. Do not infer production readiness from the local commands above.
 

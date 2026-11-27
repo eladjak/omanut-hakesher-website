@@ -8,7 +8,9 @@ import {
   verifySumitWebhookHmac,
 } from "../src/lib/sumit-webhook-contract.ts";
 
-const baseUrl = process.env.PAYMENT_CONTAINMENT_TEST_BASE_URL?.replace(/\/$/, "");
+const baseUrl = process.argv.includes("--offline")
+  ? undefined
+  : process.env.PAYMENT_CONTAINMENT_TEST_BASE_URL?.replace(/\/$/, "");
 const httpWebhookSecret = process.env.PAYMENT_CONTAINMENT_TEST_WEBHOOK_SECRET;
 const expectWebhookUnconfigured =
   process.env.PAYMENT_CONTAINMENT_EXPECT_WEBHOOK_UNCONFIGURED === "true";

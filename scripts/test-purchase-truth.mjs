@@ -6,7 +6,9 @@ import {
   validateCommerceCatalogs,
 } from "../src/lib/commerce-catalog-validator.ts";
 
-const baseUrl = process.env.PURCHASE_TRUTH_TEST_BASE_URL?.replace(/\/$/, "");
+const baseUrl = process.argv.includes("--offline")
+  ? undefined
+  : process.env.PURCHASE_TRUTH_TEST_BASE_URL?.replace(/\/$/, "");
 
 const validCatalogFixture = {
   legacyProducts: {

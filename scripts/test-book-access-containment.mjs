@@ -3,7 +3,9 @@ import { readdir, readFile } from "node:fs/promises";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 
-const baseUrl = process.env.BOOK_ACCESS_TEST_BASE_URL;
+const baseUrl = process.argv.includes("--offline")
+  ? undefined
+  : process.env.BOOK_ACCESS_TEST_BASE_URL;
 
 const protectedExamples = [
   ["/book/1", "הסיפור שאתה מספר לעצמך"],
