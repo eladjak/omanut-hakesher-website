@@ -5,7 +5,8 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { OfferJourney } from "@/components/OfferJourney";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { chapters as chapterData } from "@/data/book/chapters";
+import { chapters as chapterData, parts as bookParts } from "@/data/book/chapters";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
 
 export const metadata: Metadata = {
@@ -25,7 +26,7 @@ const bookStats = [
   { number: PRODUCT_FACTS.book.parts, label: "חלקים" },
   { number: PRODUCT_FACTS.book.chapters, label: "פרקים" },
   { number: PRODUCT_FACTS.book.numberedExercises, label: "תרגילים ממוספרים" },
-  { number: PRODUCT_FACTS.book.coreExercises, label: "תרגילי ליבה" },
+  { number: PRODUCT_FACTS.book.coreExercises, label: "תרגילי ליבה מוצעים" },
 ] as const;
 
 const readingModes = [
@@ -206,31 +207,48 @@ export default function BookPage() {
               תוכן העניינים
             </Badge>
             <h2 id="contents-heading" className="mb-4 text-3xl font-bold text-balance md:text-4xl">
-              {PRODUCT_FACTS.book.chapters} פרקים בתוך מסלול קריאה אחד
+              {PRODUCT_FACTS.book.chapters} פרקים ב־{PRODUCT_FACTS.book.parts} חלקים
             </h2>
             <p className="text-muted-foreground text-pretty">
               הרשימה מציגה את המבנה ואת מוקד כל פרק. הגישה לתוכן המלא נמסרת רק דרך ערוץ גישה מאושר.
             </p>
           </div>
 
-          <ol className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2">
-            {numberedChapters.map((chapter) => (
-              <li key={chapter.slug}>
-                <Card className="h-full border-border/60">
-                  <CardContent className="flex h-full items-start gap-4 p-6">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-bold tabular-nums text-primary">
-                      {chapter.number}
-                    </span>
-                    <div>
-                      <h3 className="mb-1 text-lg font-bold">{chapter.title}</h3>
-                      <p className="mb-2 text-sm font-medium text-foreground/75">{chapter.subtitle}</p>
-                      <p className="text-sm leading-relaxed text-muted-foreground">{chapter.description}</p>
-                    </div>
-                  </CardContent>
-                </Card>
-              </li>
-            ))}
-          </ol>
+          <div className="mx-auto max-w-6xl space-y-10">
+            {bookParts.map((part) => {
+              const partChapters = numberedChapters.filter((chapter) => chapter.part === part.number);
+              return (
+                <div key={part.number}>
+                  <div className="mb-4 flex flex-wrap items-baseline gap-3 border-b border-border/60 pb-2">
+                    <span className="text-sm font-bold text-primary">חלק {part.number}</span>
+                    <h3 className="text-xl font-bold text-foreground">{part.title}</h3>
+                    <span className="text-xs text-muted-foreground">({part.subtitle})</span>
+                  </div>
+                  <ol className="grid gap-4 md:grid-cols-2">
+                    {partChapters.map((chapter) => (
+                      <li key={chapter.slug}>
+                        <Card className="h-full border-border/60">
+                          <CardContent className="flex h-full items-start gap-4 p-6">
+                            <span
+                              data-wow-counted="skip"
+                              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 font-bold tabular-nums text-primary"
+                            >
+                              {chapter.number}
+                            </span>
+                            <div>
+                              <h4 className="mb-1 text-lg font-bold">{chapter.title}</h4>
+                              <p className="mb-2 text-sm font-medium text-foreground/75">{chapter.subtitle}</p>
+                              <p className="text-sm leading-relaxed text-muted-foreground">{chapter.description}</p>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -282,6 +300,14 @@ export default function BookPage() {
             >
               למבנה התוכנית
             </Link>
+            <a
+              href={ECOSYSTEM_LINKS.bookSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 rounded-full border border-primary-foreground/45 px-8 py-3 font-semibold text-primary-foreground transition-colors hover:bg-primary-foreground/10"
+            >
+              לאתר הספר הייעודי <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>

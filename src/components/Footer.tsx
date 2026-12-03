@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { OpenResourcesLinks } from "@/components/OpenResourcesLinks";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 
 const footerLinks = {
   navigation: [
@@ -17,7 +18,9 @@ const footerLinks = {
     { href: "/blog", label: "מאמרים" },
     { href: "/podcast", label: "הפודקאסט" },
     { href: "/book", label: "הספר ״אומנות הקשר״" },
-    { href: "/programs/the-way", label: "תוכנית הדרך" },
+    { href: ECOSYSTEM_LINKS.bookSite, label: "אתר הספר הייעודי ↗", external: true },
+    { href: "/programs/the-way", label: "תוכנית ״הדרך״" },
+    { href: ECOSYSTEM_LINKS.courseSite, label: "אזור הלמידה — קורס ״הדרך״ ↗", external: true },
     { href: "/products/dating-card", label: "שירות ניסוח פרופיל" },
     { href: "/coaching", label: "ליווי אישי" },
   ] as { href: string; label: string; external?: boolean }[],
@@ -153,13 +156,13 @@ export function Footer() {
             <h3 className="font-bold text-lg mb-3 mt-8 text-background">צרו קשר</h3>
             <ul className="space-y-2 text-sm text-background/60">
               <li>
-                <a href="tel:+972512518025" dir="ltr" className="hover:text-primary-light transition-colors">
-                  051-251-8025
+                <a href={ECOSYSTEM_LINKS.phoneHref} dir="ltr" className="inline-block py-1 hover:text-primary-light transition-colors">
+                  {ECOSYSTEM_LINKS.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a href="mailto:omanut-hakesher@eladjak.com" dir="ltr" className="hover:text-primary-light transition-colors">
-                  omanut-hakesher@eladjak.com
+                <a href={`mailto:${ECOSYSTEM_LINKS.contactEmail}`} dir="ltr" className="inline-block py-1 hover:text-primary-light transition-colors">
+                  {ECOSYSTEM_LINKS.contactEmail}
                 </a>
               </li>
             </ul>

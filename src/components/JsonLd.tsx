@@ -1,4 +1,5 @@
 import { CANONICAL_SITE_URL } from "@/lib/site-url";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 
 export function OrganizationJsonLd() {
   const jsonLd = {
@@ -9,7 +10,7 @@ export function OrganizationJsonLd() {
       "ספר, תוכנית למידה וליווי לתרגול תקשורת, גבולות, היכרות וקבלת החלטות בקשרים.",
     url: CANONICAL_SITE_URL,
     telephone: "+972512518025",
-    email: "omanut-hakesher@eladjak.com",
+    email: ECOSYSTEM_LINKS.contactEmail,
     areaServed: {
       "@type": "Country",
       name: "Israel",
@@ -44,6 +45,8 @@ export function OrganizationJsonLd() {
       url: `${CANONICAL_SITE_URL}/about`,
     },
     sameAs: [
+      ECOSYSTEM_LINKS.bookSite,
+      ECOSYSTEM_LINKS.courseSite,
       "https://ohlove.co.il",
       "https://www.facebook.com/groups/mateemlizugiut",
       "https://t.me/MatimLiZugiut",
@@ -242,7 +245,7 @@ export function LocalBusinessJsonLd() {
       "תוכנית למידה, ספר וליווי לתרגול תקשורת, גבולות, היכרות וקבלת החלטות בקשרים.",
     url: CANONICAL_SITE_URL,
     telephone: "+972512518025",
-    email: "omanut-hakesher@eladjak.com",
+    email: ECOSYSTEM_LINKS.contactEmail,
     areaServed: {
       "@type": "Country",
       name: "Israel",

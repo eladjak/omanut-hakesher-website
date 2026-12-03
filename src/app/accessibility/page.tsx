@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "הצהרת נגישות ומצב הבדיקה",
@@ -43,8 +44,8 @@ export default function AccessibilityPage() {
           <p>
             אם נתקלת ברכיב שאינו נגיש, כתוב/י מה ניסית לבצע, כתובת העמוד, סוג
             המכשיר וטכנולוגיית העזר אם נוח לך לציין. אפשר לפנות בדוא״ל {" "}
-            <a href="mailto:omanut-hakesher@eladjak.com" dir="ltr">
-              omanut-hakesher@eladjak.com
+            <a href={`mailto:${ECOSYSTEM_LINKS.contactEmail}`} dir="ltr">
+              {ECOSYSTEM_LINKS.contactEmail}
             </a>
             , בטלפון <a href="tel:+972512518025" dir="ltr">051-251-8025</a> או
             דרך <Link href="/contact">עמוד יצירת הקשר</Link>. ננסה לספק חלופה

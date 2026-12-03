@@ -105,12 +105,12 @@ export const ATTACHMENT_STYLES: WhoAmIOption[] = [
 ];
 
 export const RELATIONSHIP_FEARS: WhoAmIOption[] = [
-  { value: "rejection", label: "דחייה — שלא יאהבו אותי מספיק" },
+  { value: "rejection", label: "דחייה — שלא ירצו אותי כמו שאני" },
   { value: "abandonment", label: "נטישה — שיעזבו אותי" },
-  { value: "engulfment", label: "בלעות — שאאבד את עצמי בתוך הזוגיות" },
-  { value: "vulnerability", label: "פגיעות — שיראו את החלשות שלי" },
-  { value: "betrayal", label: "בגידה — שיפגעו בי ויאכזבו אותי" },
-  { value: "failure", label: "כישלון — שוב אכשל בזוגיות" },
+  { value: "engulfment", label: "איבוד מרחב — שאאבד את עצמי בתוך הקשר" },
+  { value: "vulnerability", label: "חשיפה — שיראו את החולשות שלי" },
+  { value: "betrayal", label: "פגיעה באמון — שיאכזבו או יפגעו בי" },
+  { value: "failure", label: "כישלון — שעוד קשר לא יצליח" },
 ];
 
 export const DEFAULT_REACTIONS: WhoAmIOption[] = [
@@ -155,8 +155,8 @@ export const whoAmIQuestions: WhoAmIQuestion[] = [
   // Q4a — Love language: receive
   {
     id: "q4a_love_receive",
-    text: "באיזו שפת אהבה אתה הכי צריך לקבל אהבה?",
-    subtitle: "מה גורם לך להרגיש אהוב ומוערך",
+    text: "איזו דרך לקבל חיבה הכי מדברת אליך כרגע? (בהשראת ״חמש שפות האהבה״)",
+    subtitle: "מסגרת לשיחה על העדפות — לא קטגוריה מדעית קבועה",
     type: "multiple-choice",
     options: LOVE_LANGUAGES,
   },
@@ -164,8 +164,8 @@ export const whoAmIQuestions: WhoAmIQuestion[] = [
   // Q4b — Love language: give
   {
     id: "q4b_love_give",
-    text: "באיזו שפת אהבה הכי טבעי לך לתת אהבה?",
-    subtitle: "איך אתה מביע אהבה באופן ספונטני",
+    text: "איך הכי טבעי לך לבטא חיבה כלפי אדם קרוב?",
+    subtitle: "אפשר להשתנות בין קשרים ובין תקופות",
     type: "multiple-choice",
     options: LOVE_LANGUAGES,
   },
@@ -173,8 +173,8 @@ export const whoAmIQuestions: WhoAmIQuestion[] = [
   // Q5 — Attachment style
   {
     id: "q5_attachment",
-    text: "איזו מ-4 מערכות ההפעלה מתארת אותך הכי טוב?",
-    subtitle: "אין תשובה נכונה או שגויה — רק תשובה כנה",
+    text: "איזה תיאור של קרבה ועצמאות הכי קרוב לחוויה שלך כרגע?",
+    subtitle: "שאלת רפלקציה להתבוננות — לא אבחון ולא תווית קבועה",
     type: "multiple-choice",
     options: ATTACHMENT_STYLES,
   },

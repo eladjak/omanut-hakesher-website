@@ -5,14 +5,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FearMapClient } from "@/components/book/quizzes/FearMapClient";
 
 export const metadata: Metadata = {
-  title: "מפת הפחדים שלך | פרק 2 - אומנות הקשר",
+  title: "פחדים וחששות סביב קשר | פרק 2 - אומנות הקשר",
   description:
-    "מפה את 14 הפחדים הנפוצים ביותר בדרך לזוגיות — ותגלה אילו מהם שולטים בך. הצעד הראשון לשחרור הוא ידיעת הפחד.",
+    "שאלות רפלקציה לזיהוי פחדים וחששות נפוצים סביב קשר — רשימת אפשרויות להתבוננות אישית, לא אבחון.",
   alternates: { canonical: "/book/2/fear-map" },
   openGraph: {
-    title: "מפת הפחדים שלך | פרק 2 - אומנות הקשר",
+    title: "פחדים וחששות סביב קשר | פרק 2 - אומנות הקשר",
     description:
-      "14 שאלות שממפות את הפחדים שלך בזוגיות — גלה אילו מהם דומיננטיים ומה לעשות איתם.",
+      "שאלות רפלקציה להתבוננות בפחדים וחששות סביב קשר — בלי אבחון ובלי רשימה ממצה.",
     url: "/book/2/fear-map",
     locale: "he_IL",
     type: "website",
@@ -28,7 +28,7 @@ export default function FearMapPage() {
           items={[
             { label: "הספר", href: "/book" },
             { label: "פרק 2", href: "/book/2" },
-            { label: "מיפוי הפחדים" },
+            { label: "פחדים וחששות סביב קשר" },
           ]}
         />
       </div>
@@ -41,19 +41,17 @@ export default function FearMapPage() {
               variant="outline"
               className="mb-4 text-primary border-primary/30"
             >
-              פרק 2 • מיפוי פחדים
+              פרק 2 • רפלקציה
             </Badge>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              מפת הפחדים שלך
+              פחדים וחששות סביב קשר
             </h1>
             <p className="text-lg text-muted-foreground mb-4">
-              14 הפחדים שעוצרים אותנו בדרך לזוגיות
+              שאלות התבוננות על חששות נפוצים סביב היכרות וזוגיות
             </p>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              לכולנו יש פחדים שמשפיעים על הדרך שלנו לזוגיות — רובנו פשוט לא
-              יודעים לזהות אותם. השאלון הזה ממפה את 14 הפחדים הנפוצים ביותר
-              ומגלה אילו מהם דומיננטיים אצלך. ידיעת הפחד היא הצעד הראשון
-              לשחרור ממנו.
+              רשימה של חששות נפוצים כהזמנה להתבוננות אישית. זו אינה רשימה
+              ממצה ואינה אבחון — מותר לבדוק מה רלוונטי ולדלג על השאר.
             </p>
           </div>
         </div>

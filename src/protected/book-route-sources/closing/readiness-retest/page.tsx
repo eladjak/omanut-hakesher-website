@@ -5,14 +5,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ReadinessRetestClient } from "@/components/book/quizzes/ReadinessRetestClient";
 
 export const metadata: Metadata = {
-  title: "שאלון מוכנות — מבחן חוזר | הספר - אומנות הקשר",
+  title: "שאלות פתיחה לרפלקציה — מבט חוזר | הספר - אומנות הקשר",
   description:
-    "אותן 10 שאלות מההתחלה — הפעם אחרי שקראת את הספר. גלה כמה התקדמת.",
+    "אותן 10 שאלות מההתחלה — הפעם כדי לשים לב מה השתנה עבורך, בלי ציון ובלי שיפוט.",
   alternates: { canonical: "/book/closing/readiness-retest" },
   openGraph: {
-    title: "שאלון מוכנות — מבחן חוזר | הספר - אומנות הקשר",
+    title: "שאלות פתיחה לרפלקציה — מבט חוזר | הספר - אומנות הקשר",
     description:
-      "אותן 10 שאלות מההתחלה — הפעם אחרי שקראת את הספר. גלה כמה התקדמת.",
+      "אותן 10 שאלות מההתחלה — הפעם כדי לשים לב מה השתנה עבורך.",
     url: "/book/closing/readiness-retest",
     locale: "he_IL",
     type: "website",
@@ -27,8 +27,8 @@ export default function ReadinessRetestPage() {
         <Breadcrumbs
           items={[
             { label: "הספר", href: "/book" },
-            { label: "סיכום", href: "/book/closing" },
-            { label: "מבחן חוזר" },
+            { label: "סיום", href: "/book/closing" },
+            { label: "מבט חוזר" },
           ]}
         />
       </div>
@@ -41,18 +41,17 @@ export default function ReadinessRetestPage() {
               variant="outline"
               className="mb-4 text-primary border-primary/30"
             >
-              סיכום • מבחן חוזר
+              סיום • מבט חוזר
             </Badge>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              שאלון מוכנות — מבחן חוזר
+              שאלות פתיחה לרפלקציה — מבט חוזר
             </h1>
             <p className="text-lg text-muted-foreground mb-4">
-              לבדוק כמה התקדמת
+              לשים לב מה השתנה עבורך לאורך הקריאה
             </p>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              אותן 10 שאלות מההתחלה — הפעם אחרי שקראת את הספר.
-              ענה בכנות ותראה עד כמה השתנית. אם עשית את השאלון
-              בהקדמה, תקבל גם השוואה לפני ואחרי.
+              אותן 10 שאלות מההתחלה — הפעם אחרי הקריאה והתרגול. אין כאן ציון
+              או שיפוט, אלא הזמנה להשוות בשקט מה מרגיש אחרת היום.
             </p>
           </div>
         </div>

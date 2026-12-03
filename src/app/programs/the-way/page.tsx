@@ -8,6 +8,7 @@ import { CheckoutForm } from "@/components/CheckoutForm";
 import { CourseFAQ } from "@/components/CourseFAQ";
 import { getProduct } from "@/lib/products";
 import { PRODUCT_FACTS } from "@/lib/product-facts";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 import { COURSE_PHASE_ILLUSTRATIONS } from "@/generated/course-phase-illustrations";
 
 const product = getProduct("the-way")!;
@@ -436,16 +437,24 @@ export default function TheWayProgramPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/resources"
-              className="inline-flex px-7 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary-dark transition-colors"
+              className="inline-flex min-h-11 items-center px-7 py-3 bg-primary text-primary-foreground rounded-full font-semibold hover:bg-primary-dark transition-colors"
             >
               לקריאת תוכן פתוח
             </Link>
             <Link
               href="/book"
-              className="inline-flex px-7 py-3 border border-primary/30 text-primary rounded-full font-semibold hover:bg-primary/5 transition-colors"
+              className="inline-flex min-h-11 items-center px-7 py-3 border border-primary/30 text-primary rounded-full font-semibold hover:bg-primary/5 transition-colors"
             >
               להכיר את הספר
             </Link>
+            <a
+              href={ECOSYSTEM_LINKS.courseSite}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 px-7 py-3 border border-secondary/30 text-secondary rounded-full font-semibold hover:bg-secondary/5 transition-colors"
+            >
+              לאזור הלמידה <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>

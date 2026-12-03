@@ -5,14 +5,14 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CommitmentReadinessClient } from "@/components/book/quizzes/CommitmentReadinessClient";
 
 export const metadata: Metadata = {
-  title: "מוכנות למחויבות | פרק 13 - אומנות הקשר",
+  title: "שאלות לרפלקציה לפני מחויבות | פרק 13 - אומנות הקשר",
   description:
-    "האם אתה מוכן להתחייב — או רק מפחד להיות לבד? 12 שאלות שיעזרו לך להבחין בין מוכנות אמיתית לפחד. שאלון שונה לחלוטין מזה שבהקדמה.",
+    "12 שאלות לבירור עובדות, רצון, הדדיות ובטיחות לקראת החלטה על מחויבות — בלי ציון עובר או נכשל.",
   alternates: { canonical: "/book/13/readiness-quiz" },
   openGraph: {
-    title: "מוכנות למחויבות | פרק 13 - אומנות הקשר",
+    title: "שאלות לרפלקציה לפני מחויבות | פרק 13 - אומנות הקשר",
     description:
-      "12 שאלות על מוכנות רגשית, מעשית וזוגית להתחייבות. לא כולם מוכנים באותו הרגע — גלה איפה אתה עומד.",
+      "12 שאלות רפלקציה לקראת החלטה על מחויבות כהסכם מתמשך — מותר לומר כן, לא או עוד לא.",
     url: "/book/13/readiness-quiz",
     locale: "he_IL",
     type: "website",
@@ -28,7 +28,7 @@ export default function CommitmentReadinessPage() {
           items={[
             { label: "הספר", href: "/book" },
             { label: "פרק 13", href: "/book/13" },
-            { label: "מוכנות למחויבות" },
+            { label: "רפלקציה לפני מחויבות" },
           ]}
         />
       </div>
@@ -41,18 +41,17 @@ export default function CommitmentReadinessPage() {
               variant="outline"
               className="mb-4 text-primary border-primary/30"
             >
-              פרק 13 • מוכנות למחויבות
+              פרק 13 • רפלקציה לפני החלטה
             </Badge>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              שאלון מוכנות למחויבות
+              שאלות לרפלקציה לפני מחויבות
             </h1>
             <p className="text-lg text-muted-foreground mb-4">
-              האם אתה מוכן להתחייב — או רק מפחד להיות לבד?
+              בירור עובדות, רצון, הדדיות ובטיחות לקראת החלטה
             </p>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              לא כולם מוכנים למחויבות באותו הרגע. הבעיה מתחילה כשאתה לא
-              מוכן, אבל מספר לעצמך שכן. 12 שאלות על מוכנות רגשית, מעשית
-              וזוגית יעזרו לך להבחין בין מוכנות אמיתית לבריחה מבדידות.
+              מחויבות היא הסכם מתמשך שתקף כל עוד יש רצון חופשי, כבוד ובטיחות.
+              12 שאלות להתבוננות אישית — בלי ציון, עם חופש לומר כן, לא או עוד לא.
             </p>
           </div>
         </div>

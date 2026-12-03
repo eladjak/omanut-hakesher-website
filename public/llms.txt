@@ -1,24 +1,26 @@
 # אומנות הקשר
 
-אומנות הקשר היא דרך מעשית לרווקים ולרווקות שרוצים להבין מה מעכב אותם, לתרגל חיבור ולבנות קשר מתוך בהירות, בחירה וכבוד.
+אומנות הקשר היא מסגרת מעשית לתרגול תקשורת, גבולות, היכרות ובחירה בקשר — מתוך בהירות, הדדיות וכבוד.
 
 ## מוצרים ותוכן
 
-- [תוכנית ״הדרך״](https://omanut-hakesher-website.vercel.app/programs/the-way): תוכנית מובנית של 12 שבועות עם שיעורים קצרים ותרגול מעשי.
+- [תוכנית ״הדרך״](https://omanut-hakesher-website.vercel.app/programs/the-way): תוכנית מובנית של 12 שבועות ו־6 שלבי למידה עם 75 שיעורים ממופים במערכת הלמידה ו־8 דפי תרגול.
+- [אזור הלמידה (קורס ״הדרך״)](https://haderech-next.vercel.app): פלטפורמת הלמידה האינטראקטיבית של הקורס.
+- [הספר ״אומנות הקשר״](https://omanut-hakesher-website.vercel.app/book): 13 פרקים ב־5 חלקים ו־54 תרגילים ממוספרים, מתוכם 15 תרגילי ליבה מוצעים.
+- [אתר הספר הייעודי](https://omanut-hakesher-book-site.vercel.app): היכרות עם חלקי הספר, הפרקים ומפת הכניסה לפי צורך נוכחי.
 - [ליווי אישי](https://omanut-hakesher-website.vercel.app/coaching): תהליך פרטני לבירור דפוסים, תרגול וקבלת משוב. משך ותנאים נקבעים לפי המסלול.
-- [הספר ״אומנות הקשר״](https://omanut-hakesher-website.vercel.app/book): 13 פרקים בחמישה חלקים ו־54 תרגילים ממוספרים, מתוכם 15 משימות ליבה.
 - [הקהילה](https://omanut-hakesher-website.vercel.app/community): מידע על ערוצי הקהילה והמסלולים הקיימים.
 
 ## קישורים מרכזיים
 
 - [אודות אלעד יעקובוביץ׳](https://omanut-hakesher-website.vercel.app/about)
-- [סיפורים ועדויות](https://omanut-hakesher-website.vercel.app/sipurim)
+- [תוכן פתוח](https://omanut-hakesher-website.vercel.app/resources)
 - [בלוג](https://omanut-hakesher-website.vercel.app/blog)
 - [פודקאסט](https://omanut-hakesher-website.vercel.app/podcast)
-- [יצירת קשר](https://omanut-hakesher-website.vercel.app/contact)
+- [יצירת קשר](https://omanut-hakesher-website.vercel.app/contact) · hello@omanut-hakesher.co.il
 
 ## עובדות גרסה
 
-- מבנה הספר: 13 פרקים, 5 חלקים, 54 תרגילים ממוספרים.
-- מבנה התוכנית: 12 שבועות.
-- כתובת זו היא ה־host הזמין של אתר Next נכון ל־13 באוגוסט 2026. הדומיין ohlove.co.il עדיין מפעיל את אתר Wix הישן; לאחר cutover מבוקר יש לעדכן קובץ זה מן ה־brand contract.
+- מבנה הספר: 5 חלקים, 13 פרקים, 54 תרגילים ממוספרים, 15 תרגילי ליבה מוצעים.
+- מבנה התוכנית: 12 שבועות, 6 שלבים, 75 שיעורים ממופים ב־LMS, 8 דפי תרגול.
+- הרכישה המקוונת סגורה כרגע עד לאימות מלא של תשתית התשלומים והמסירה.

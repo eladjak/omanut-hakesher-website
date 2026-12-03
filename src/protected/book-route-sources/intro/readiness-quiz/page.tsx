@@ -7,14 +7,14 @@ import { ReadinessQuizClient } from "@/components/book/quizzes/ReadinessQuizClie
 import { readinessQuizConfig } from "@/data/book/quizzes/readiness-quiz";
 
 export const metadata: Metadata = {
-  title: "שאלון מוכנות | הספר - אומנות הקשר",
+  title: "שאלות פתיחה לרפלקציה | הספר - אומנות הקשר",
   description:
-    "10 שאלות שיעזרו לך להבין איפה אתה עומד לפני שמתחילים את המסע לזוגיות",
+    "10 שאלות פתיחה לרפלקציה לפני תחילת הקריאה — בלי ציון, בלי סף ובלי תשובה נכונה אחת",
   alternates: { canonical: "/book/intro/readiness-quiz" },
   openGraph: {
-    title: "שאלון מוכנות | הספר - אומנות הקשר",
+    title: "שאלות פתיחה לרפלקציה | הספר - אומנות הקשר",
     description:
-      "10 שאלות שיעזרו לך להבין איפה אתה עומד לפני שמתחילים את המסע לזוגיות",
+      "10 שאלות פתיחה לרפלקציה לפני תחילת הקריאה — בלי ציון ובלי סף",
     url: "/book/intro/readiness-quiz",
     locale: "he_IL",
     type: "website",
@@ -29,8 +29,8 @@ export default function ReadinessQuizPage() {
         <Breadcrumbs
           items={[
             { label: "הספר", href: "/book" },
-            { label: "הקדמה", href: "/book/intro" },
-            { label: "שאלון מוכנות" },
+            { label: "פתח דבר", href: "/book/intro" },
+            { label: "שאלות פתיחה לרפלקציה" },
           ]}
         />
       </div>
@@ -46,15 +46,14 @@ export default function ReadinessQuizPage() {
               פתח דבר • כלי ראשון
             </Badge>
             <h1 className="text-3xl md:text-4xl font-bold mb-3">
-              שאלון מוכנות
+              שאלות פתיחה לרפלקציה
             </h1>
             <p className="text-lg text-muted-foreground mb-4">
-              איפה אתה עומד לפני שמתחילים
+              איפה את/ה עומד/ת לפני שמתחילים
             </p>
             <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-              לפני שנצא יחד לדרך, כדאי לדעת מאיפה מתחילים. השאלון הזה מודד
-              5 צירים של מוכנות לזוגיות — ובסוף הספר תחזור לאותן שאלות
-              ותראה עד כמה התקדמת.
+              לפני שמתחילים לקרוא, אפשר לעצור לתמונת מצב אישית על חמישה תחומים
+              מרכזיים. אין כאן ציון, סף או תוצאה רצויה — מותר לענות חלקית או לדלג.
             </p>
           </div>
         </div>

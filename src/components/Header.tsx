@@ -8,8 +8,9 @@ import { useTheme } from "@/components/ThemeProvider";
 import { useGender } from "@/components/GenderProvider";
 import type { Gender } from "@/lib/gendered-content";
 import { Button } from "@/components/ui/button";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 
-const navLinks = [
+const navLinks: { href: string; label: string; external?: boolean }[] = [
   { href: "/", label: "בית" },
   { href: "/resources", label: "תוכן פתוח" },
   { href: "/book", label: "הספר" },
@@ -18,6 +19,7 @@ const navLinks = [
   { href: "/services", label: "שירותים וליווי" },
   { href: "/about", label: "אודות" },
   { href: "/contact", label: "צור קשר" },
+  { href: ECOSYSTEM_LINKS.courseDashboard, label: "אזור הלמידה", external: true },
 ];
 
 export function Header() {
@@ -132,20 +134,32 @@ export function Header() {
           <ul className="hidden xl:flex items-center gap-0.5" role="list">
             {navLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className={`relative px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
-                    isActive(link.href)
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground/70 hover:text-primary hover:bg-primary/5"
-                  }`}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                >
-                  {link.label}
-                  {isActive(link.href) && (
-                    <span className="absolute bottom-0 inset-x-3 h-0.5 bg-primary rounded-full" aria-hidden="true" />
-                  )}
-                </Link>
+                {link.external ? (
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="relative inline-flex min-h-11 items-center gap-1 px-3 py-2 rounded-lg font-medium text-sm text-secondary hover:text-primary hover:bg-primary/5 transition-colors"
+                  >
+                    {link.label}
+                    <span className="text-xs opacity-70" aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <Link
+                    href={link.href}
+                    className={`relative inline-flex min-h-11 items-center px-3 py-2 rounded-lg font-medium text-sm transition-colors ${
+                      isActive(link.href)
+                        ? "text-primary bg-primary/10"
+                        : "text-foreground/70 hover:text-primary hover:bg-primary/5"
+                    }`}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                  >
+                    {link.label}
+                    {isActive(link.href) && (
+                      <span className="absolute bottom-1 inset-x-3 h-0.5 bg-primary rounded-full" aria-hidden="true" />
+                    )}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
@@ -203,10 +217,10 @@ export function Header() {
           </div>
 
           {/* Mobile: Theme toggle + Gender toggle + Menu Button */}
-          <div className="flex xl:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-1">
             <button
               onClick={cycleGender}
-              className="p-2 rounded-lg text-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
+              className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
               aria-label={genderLabel}
               title={genderLabel}
             >
@@ -231,7 +245,7 @@ export function Header() {
             </button>
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
+              className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-foreground/60 hover:text-foreground hover:bg-muted transition-colors"
               aria-label={theme === "dark" ? "עבור למצב בהיר" : "עבור למצב כהה"}
             >
               {theme === "dark" ? (
@@ -248,7 +262,7 @@ export function Header() {
             <button
               ref={menuButtonRef}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 text-foreground rounded-lg hover:bg-muted transition-colors"
+              className="min-h-11 min-w-11 inline-flex items-center justify-center text-foreground rounded-lg hover:bg-muted transition-colors"
               aria-label={isMenuOpen ? "סגור תפריט" : "פתח תפריט"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
@@ -280,18 +294,31 @@ export function Header() {
             <ul className="flex flex-col gap-1" role="list">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className={`block px-4 py-3 rounded-xl font-medium transition-colors ${
-                      isActive(link.href)
-                        ? "text-primary bg-primary/10"
-                        : "text-foreground/70 hover:text-primary hover:bg-primary/5"
-                    }`}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </Link>
+                  {link.external ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex min-h-11 items-center justify-between px-4 py-3 rounded-xl font-medium text-secondary hover:text-primary hover:bg-primary/5 transition-colors"
+                      onClick={closeMenu}
+                    >
+                      <span>{link.label}</span>
+                      <span className="text-xs opacity-70" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={link.href}
+                      className={`block min-h-11 px-4 py-3 rounded-xl font-medium transition-colors ${
+                        isActive(link.href)
+                          ? "text-primary bg-primary/10"
+                          : "text-foreground/70 hover:text-primary hover:bg-primary/5"
+                      }`}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      onClick={closeMenu}
+                    >
+                      {link.label}
+                    </Link>
+                  )}
                 </li>
               ))}
             </ul>

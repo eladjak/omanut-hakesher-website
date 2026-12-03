@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ECOSYSTEM_LINKS } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "מדיניות פרטיות",
@@ -8,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const CONTACT_EMAIL = "omanut-hakesher@eladjak.com";
+const CONTACT_EMAIL = ECOSYSTEM_LINKS.contactEmail;
 
 export default function PrivacyPage() {
   return (

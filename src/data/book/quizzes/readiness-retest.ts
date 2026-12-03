@@ -32,9 +32,9 @@ export function getReadinessScores(): {
 export const readinessRetestConfig: QuizConfig = {
   ...readinessQuizConfig,
   id: "readiness-retest",
-  title: "שאלון מוכנות — מבחן חוזר",
-  subtitle: "לבדוק כמה התקדמת",
+  title: "שאלות פתיחה לרפלקציה — מבט חוזר",
+  subtitle: "לבדוק מה השתנה עבורך",
   description:
-    "אותן 10 שאלות מההתחלה — הפעם אחרי שקראת את הספר. ענה בכנות ותראה עד כמה השתנית.",
+    "אותן 10 שאלות מההתחלה — הפעם אחרי הקריאה והתרגול. אין כאן ציון עובר או נכשל, אלא הזמנה לשים לב מה נראה אחרת היום.",
   icon: "📊",
 };

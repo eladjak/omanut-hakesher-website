@@ -462,9 +462,9 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="group block rounded-2xl border border-border/60 bg-card p-6 transition-all duration-200 hover:border-primary/40 hover:shadow-lg motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
-                <h4 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
+                <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
                   {item.title}
-                </h4>
+                </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   {item.detail}
                 </p>
