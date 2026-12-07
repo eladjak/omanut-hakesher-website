@@ -75,16 +75,7 @@ export default function BookPage() {
       </div>
 
       <section className="relative overflow-hidden py-20 md:py-24">
-        <div className="absolute inset-0">
-          <Image
-            src="/images/generated/book-hero.jpg"
-            alt=""
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-foreground/75" />
-        </div>
+        <div className="absolute inset-0 bg-foreground" aria-hidden="true" />
 
         <div className="container relative z-10 mx-auto px-4">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_360px]">
