@@ -84,7 +84,8 @@ export default function ContentIndex() {
     }
 
     const controller = new AbortController();
-    fetch(`/api/content?key=${encodeURIComponent(authKey)}`, {
+    fetch(`/api/content`, {
+      headers: { Authorization: `Bearer ${authKey}` },
       signal: controller.signal,
     })
       .then((r) => r.json())

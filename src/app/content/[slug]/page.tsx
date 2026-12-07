@@ -91,7 +91,7 @@ export default function ContentDetail() {
       setLoading(false);
       return;
     }
-    fetch(`/api/content/${slug}?key=${encodeURIComponent(k)}`)
+    fetch(`/api/content/${slug}`, { headers: { Authorization: `Bearer ${k}` } })
       .then((r) => r.json())
       .then((d) => {
         if (!d.ok) {
@@ -136,9 +136,9 @@ export default function ContentDetail() {
           body.platform = tab;
           body.body = editBuffer;
         }
-        const r = await fetch(`/api/content/${slug}/action?key=${encodeURIComponent(authKey)}`, {
+        const r = await fetch(`/api/content/${slug}/action`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${authKey}` },
           body: JSON.stringify(body),
         });
         const data = await r.json();
@@ -154,7 +154,7 @@ export default function ContentDetail() {
           );
           setEditing(false);
           // Refresh pack
-          fetch(`/api/content/${slug}?key=${encodeURIComponent(authKey)}`)
+          fetch(`/api/content/${slug}`, { headers: { Authorization: `Bearer ${authKey}` } })
             .then((r) => r.json())
             .then((d) => d.ok && setPack(d.pack));
         }
