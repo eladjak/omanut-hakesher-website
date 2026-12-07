@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3333",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start -p 3333",
     "lint": "eslint",
     "check:commerce:offline": "node scripts/test-payment-containment.mjs --offline && node scripts/test-purchase-truth.mjs --offline && node scripts/test-book-access-containment.mjs --offline"
