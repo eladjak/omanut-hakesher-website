@@ -7,7 +7,7 @@ export const ECOSYSTEM_LINKS = {
   bookSite: "https://omanut-hakesher-book-site.vercel.app",
   courseSite: "https://haderech-next.vercel.app",
   courseDashboard: "https://haderech-next.vercel.app/dashboard",
-  contactEmail: "hello@omanut-hakesher.co.il",
+  contactEmail: "omanut-hakesher@eladjak.com",
   phoneDisplay: "051-251-8025",
   phoneHref: "tel:+972512518025",
   whatsappHref: "https://wa.me/972512518025",

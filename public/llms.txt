@@ -17,7 +17,7 @@
 - [תוכן פתוח](https://omanut-hakesher-website.vercel.app/resources)
 - [בלוג](https://omanut-hakesher-website.vercel.app/blog)
 - [פודקאסט](https://omanut-hakesher-website.vercel.app/podcast)
-- [יצירת קשר](https://omanut-hakesher-website.vercel.app/contact) · hello@omanut-hakesher.co.il
+- [יצירת קשר](https://omanut-hakesher-website.vercel.app/contact) · omanut-hakesher@eladjak.com
 
 ## עובדות גרסה
 

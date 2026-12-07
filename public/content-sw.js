@@ -3,17 +3,16 @@
  *
  * Goals:
  *   1. Make the app installable as a standalone PWA on Android/iOS.
- *   2. Offline-first reads — cache the latest /api/content list and detail
- *      responses so Elad can review drafts without network.
+ *   2. Keep private draft responses out of browser caches.
  *   3. NEVER cache POST /action — those must always hit the server.
  *
  * Strategy:
  *   - Cache shell HTML for /content and /content/* navigations
  *     (network-first, fall back to cache).
- *   - Cache /api/content GETs (stale-while-revalidate).
+ *   - Never cache /api/content requests or key-bearing URLs.
  *   - Bypass everything else (let the browser handle).
  */
-const CACHE_NAME = "content-pwa-v1";
+const CACHE_NAME = "content-pwa-v2";
 const SHELL_URLS = ["/content"];
 
 self.addEventListener("install", (event) => {
@@ -35,7 +34,7 @@ self.addEventListener("activate", (event) => {
     (async () => {
       const names = await caches.keys();
       await Promise.all(
-        names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n)),
+        names.filter((n) => n.startsWith("content-pwa-") && n !== CACHE_NAME).map((n) => caches.delete(n)),
       );
       self.clients.claim();
     })(),
@@ -52,7 +51,7 @@ self.addEventListener("fetch", (event) => {
   const isShell =
     url.pathname === "/content" || url.pathname.startsWith("/content/");
   const isApi = url.pathname.startsWith("/api/content");
-  if (!isShell && !isApi) return;
+  if (isApi || !isShell || url.search) return;
   // Don't cache the manifest (cache it via Cache-Control header instead)
   if (url.pathname.endsWith("/manifest.webmanifest")) return;
   // Don't cache the service worker itself
@@ -71,9 +70,7 @@ self.addEventListener("fetch", (event) => {
           return resp;
         })
         .catch(() => cached || Response.error());
-      // Network-first for shell, stale-while-revalidate for API
-      if (isShell) return (await fetchPromise) || cached;
-      return cached || fetchPromise;
+      return (await fetchPromise) || cached;
     })(),
   );
 });
