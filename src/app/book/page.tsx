@@ -75,7 +75,7 @@ export default function BookPage() {
       </div>
 
       <section className="relative overflow-hidden py-20 md:py-24">
-        <div className="absolute inset-0 bg-foreground" aria-hidden="true" />
+        <div className="absolute inset-0 bg-[var(--scrim-mid)]" aria-hidden="true" />
 
         <div className="container relative z-10 mx-auto px-4">
           <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1fr_360px]">
@@ -86,7 +86,7 @@ export default function BookPage() {
               <h1 className="mb-4 text-4xl font-bold leading-tight text-white text-balance md:text-6xl">
                 אומנות הקשר
               </h1>
-              <p className="mb-6 max-w-2xl text-2xl font-medium text-accent-light text-pretty">
+              <p className="mb-6 max-w-2xl text-2xl font-medium text-[var(--accent-on-dark)] text-pretty">
                 ספר עבודה שמחבר קריאה, שאלות וצעדים מעשיים
               </p>
               <p className="mb-8 max-w-2xl text-lg leading-relaxed text-white/85 text-pretty">
