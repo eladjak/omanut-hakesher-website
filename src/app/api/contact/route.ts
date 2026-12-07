@@ -55,7 +55,10 @@ export async function POST(request: Request) {
 
     // If Resend API key is configured, send email
     const resendApiKey = process.env.RESEND_API_KEY;
-    const contactEmail = process.env.CONTACT_EMAIL || "eladjak.agents@gmail.com";
+    const configuredContactEmail = process.env.CONTACT_EMAIL?.trim();
+    const contactEmail = configuredContactEmail && !configuredContactEmail.toLowerCase().endsWith("@omanut-hakesher.co.il")
+      ? configuredContactEmail
+      : "eladjak.agents@gmail.com";
 
     if (!resendApiKey) {
       return NextResponse.json(
